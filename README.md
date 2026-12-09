@@ -11,7 +11,7 @@ npm run dev
 
 ## Edit the site
 
-Update the copy and contact settings in `src/content/site.ts`. Set `bookingUrl`, `whatsappNumber` (digits only), `email` and `phone` before launch. Add a public `demoFormEndpoint` if you want the demo form to submit to a form provider; otherwise it prepares a WhatsApp message or opens the configured booking page. Only enable `showTestimonial` after adding a real quote and attribution.
+Update the copy and contact settings in `src/content/site.ts`. The phone, email, WhatsApp number and business locations are configured there. Set `bookingUrl` if you use a direct booking page. Add a public `demoFormEndpoint` if you want the demo form to submit to a form provider; otherwise it prepares a WhatsApp message or opens the configured booking page. Only enable `showTestimonial` after adding a real quote and attribution.
 
 Animation timing values are in `src/lib/motion.ts`. The site respects the system reduced-motion preference.
 

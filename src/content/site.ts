@@ -1,14 +1,36 @@
 export const site = {
   name: '36 Project',
   url: 'https://www.36project.in',
-  title: '36 Project | AI & Automation for Growing Businesses in Raipur, Bhilai, Durg',
+  title: '36 Project | AI & Automation for Growing Businesses Across India',
   description:
-    '36 Project is an AI-first tech and automation studio incubated at IIIT Naya Raipur. We build WhatsApp AI assistants, websites, CRM tools and operations software for growing businesses.',
+    '36 Project builds AI automations, custom AI, websites, mobile apps, CRMs, ERPs and chatbots for growing businesses across India.',
   config: {
-    phone: '',
-    email: '',
+    phone: '+91 9329005277',
+    email: '36project.in@gmail.com',
     bookingUrl: '',
-    whatsappNumber: '',
+    whatsappNumber: '919211808368',
+    locations: [
+      {
+        name: 'Main office',
+        address:
+          'Plot No. 7, near Purkhoti Muktangan, Sector 24, Atal Nagar-Nava Raipur, Uparwara, Chhattisgarh 493661',
+        streetAddress:
+          'Plot No. 7, near Purkhoti Muktangan, Sector 24, Atal Nagar-Nava Raipur',
+        addressLocality: 'Uparwara',
+        addressRegion: 'Chhattisgarh',
+        postalCode: '493661',
+      },
+      {
+        name: 'Additional place of business',
+        address:
+          '1st Floor above Ayushman Medicals, Beside Jio Mart, Bazar Chowk, Utai, Chhattisgarh 491107',
+        streetAddress:
+          '1st Floor above Ayushman Medicals, Beside Jio Mart, Bazar Chowk',
+        addressLocality: 'Utai',
+        addressRegion: 'Chhattisgarh',
+        postalCode: '491107',
+      },
+    ],
     demoFormEndpoint: '',
     showTestimonial: false,
     testimonial: {
@@ -46,6 +68,7 @@ export const site = {
       'Add your direct booking and WhatsApp destinations in the site configuration.',
     backToTop: 'Back to top',
     footerRegions: 'Raipur · Bhilai · Durg',
+    footerNationalReach: 'Across India',
     typewriterNote: 'tap, tap',
     keysSoundOn: 'Key sounds: on',
     keysSoundOff: 'Key sounds: off',
@@ -70,12 +93,12 @@ export const site = {
     whatsappFallback: 'Continue on WhatsApp',
   },
   whoWeHelp: [
-    'Small businesses',
-    'Mid-sized businesses',
-    'Raipur',
-    'Bhilai',
-    'Durg',
-    'Across India',
+    'E-commerce and D2C startups',
+    'Factories and manufacturers',
+    'Real estate',
+    'Schools and institutions',
+    'Hospitals and clinics',
+    'Gyms',
   ],
   hero: {
     eyebrow: 'INCUBATED AT IIIT NAYA RAIPUR',
@@ -83,15 +106,15 @@ export const site = {
     highlightedWord: 'Automation',
     titleAfter: 'for Growing Businesses',
     description:
-      'We build WhatsApp AI assistants, websites, CRM tools and operations software for small and mid-sized businesses in Raipur, Bhilai, Durg and across India.',
+      'We build AI automations, custom AI, websites, mobile apps, CRMs, ERPs and chatbots for growing businesses across India.',
     handwrittenNote: 'Working Prototypes in Days, Not Months',
     primaryCta: 'Book a Free Demo',
     secondaryCta: 'WhatsApp Us',
   },
   trust: [
     { title: 'Incubated at', detail: 'IIIT Naya Raipur' },
-    { title: 'Built for', detail: 'Small & mid-sized businesses' },
-    { title: 'Working with', detail: 'Raipur · Bhilai · Durg' },
+    { title: 'Built for', detail: 'Growing businesses' },
+    { title: 'Working with', detail: 'Businesses across India' },
     { title: 'Serving', detail: 'Businesses across India' },
   ],
   solutions: {
@@ -103,45 +126,45 @@ export const site = {
     cards: [
       {
         number: '01',
-        title: 'WhatsApp AI assistants',
+        title: 'AI automations',
         description:
-          'AI assistants for the conversations and customer touchpoints that already happen on WhatsApp.',
-        bestFor: 'Customer conversations',
-      },
-      {
-        number: '02',
-        title: 'Websites',
-        description:
-          'Clear, responsive websites that give your business a useful home on the web.',
-        bestFor: 'Growing businesses',
-      },
-      {
-        number: '03',
-        title: 'CRM tools',
-        description:
-          'Customer relationship tools shaped around the way your team manages its work.',
-        bestFor: 'Customer management',
-      },
-      {
-        number: '04',
-        title: 'Operations software',
-        description:
-          'Practical software for the processes that keep your business moving.',
-        bestFor: 'Day-to-day operations',
-      },
-      {
-        number: '05',
-        title: 'AI automation',
-        description:
-          'Thoughtful automation for repetitive work and real operational bottlenecks.',
+          'Automate repetitive tasks and business processes with practical AI-powered workflows.',
         bestFor: 'Repetitive workflows',
       },
       {
-        number: '06',
-        title: 'Custom digital tools',
+        number: '02',
+        title: 'Custom AI for your business',
         description:
-          'Purpose-built technology for a business need that off-the-shelf tools do not fit.',
-        bestFor: 'Specific business needs',
+          'AI tools tailored to your business goals, processes and day-to-day operations.',
+        bestFor: 'Business-specific needs',
+      },
+      {
+        number: '03',
+        title: 'Websites',
+        description:
+          'Clear, responsive websites that give your business a useful home on the web.',
+        bestFor: 'Your online presence',
+      },
+      {
+        number: '04',
+        title: 'Android and iOS applications',
+        description:
+          'Mobile apps for customers and teams, designed around the way your business works.',
+        bestFor: 'Mobile experiences',
+      },
+      {
+        number: '05',
+        title: 'Custom CRMs and ERPs',
+        description:
+          'Customer and business management systems shaped around your workflows.',
+        bestFor: 'Customer and operations management',
+      },
+      {
+        number: '06',
+        title: 'WhatsApp and web chatbots',
+        description:
+          'Chatbots that answer questions and support customer conversations on WhatsApp and your website.',
+        bestFor: 'Customer conversations',
       },
     ],
   },
@@ -165,7 +188,7 @@ export const site = {
     eyebrow: 'WHY 36 PROJECT',
     title: 'Useful technology. Built together.',
     subtitle:
-      'An AI-first tech and automation studio for small and mid-sized businesses.',
+      'An AI-first tech and automation studio building for growing businesses across India.',
     pillars: [
       {
         number: 'I',
@@ -228,14 +251,14 @@ export const site = {
     eyebrow: 'INCUBATED AT IIIT NAYA RAIPUR',
     title: 'Local roots. A wider reach.',
     description:
-      '36 Project is an AI-first tech and automation studio incubated at IIIT Naya Raipur. We work with small and mid-sized businesses in Raipur, Bhilai, Durg and across India.',
+      '36 Project is an AI-first tech and automation studio incubated at IIIT Naya Raipur. We build practical technology for growing businesses across India.',
     industries: [
-      'Small businesses',
-      'Mid-sized businesses',
-      'Raipur',
-      'Bhilai',
-      'Durg',
-      'Across India',
+      'E-commerce and D2C startups',
+      'Factories and manufacturers',
+      'Real estate',
+      'Schools and institutions',
+      'Hospitals and clinics',
+      'Gyms',
     ],
   },
   finalCta: {
@@ -257,7 +280,7 @@ export const site = {
   },
   footer: {
     description:
-      'AI-first technology and automation for small and mid-sized businesses.',
+      'AI-first technology and automation built for growing businesses.',
     headings: {
       explore: 'Explore',
       build: 'What we build',

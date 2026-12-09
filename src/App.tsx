@@ -797,7 +797,7 @@ function Contact() {
             {site.finalCta.secondaryCta}
           </KeyButton>
         </div>
-        {site.config.bookingUrl === '' && site.config.whatsappNumber === '' && (
+        {!site.config.bookingUrl && site.config.whatsappNumber.length === 0 && (
           <p className="contact-config-note">
             {site.ui.bookingConfigNote}
           </p>
@@ -853,9 +853,19 @@ function Footer() {
           <div className="footer-column">
             <h2>{site.footer.headings.reach}</h2>
             <span>{site.ui.footerRegions}</span>
-            <span>{site.about.industries[5]}</span>
+            <span>{site.ui.footerNationalReach}</span>
+            {site.config.locations.map((location) => (
+              <div key={location.name}>
+                <strong>{location.name}</strong>
+                <address>{location.address}</address>
+              </div>
+            ))}
             {mailto && <a href={mailto}>{site.config.email}</a>}
-            {tel && <a href={tel}>{site.config.phone}</a>}
+            {tel && (
+              <a href={`tel:${site.config.phone.replace(/[^\d+]/g, '')}`}>
+                {site.config.phone}
+              </a>
+            )}
             <a
               href={getWhatsAppUrl()}
               target="_blank"
@@ -1151,13 +1161,18 @@ function Home() {
     url: site.url,
     description: site.description,
     areaServed: [
-      { '@type': 'City', name: 'Raipur' },
-      { '@type': 'City', name: 'Bhilai' },
-      { '@type': 'City', name: 'Durg' },
       { '@type': 'Country', name: 'India' },
     ],
     ...(site.config.email ? { email: site.config.email } : {}),
     ...(site.config.phone ? { telephone: site.config.phone } : {}),
+    address: site.config.locations.map((location) => ({
+      '@type': 'PostalAddress',
+      streetAddress: location.streetAddress,
+      addressLocality: location.addressLocality,
+      addressRegion: location.addressRegion,
+      postalCode: location.postalCode,
+      addressCountry: 'IN',
+    })),
   }
 
   return (
