@@ -6,7 +6,7 @@ export const site = {
     '36 Project builds AI automations, custom AI, websites, mobile apps, CRMs, ERPs and chatbots for growing businesses across India.',
   config: {
     phone: '+91 9329005277',
-    email: '36project.in@gmail.com',
+    email: 'Kishor@36project.in',
     bookingUrl: '',
     whatsappNumber: '919211808368',
     locations: [
@@ -67,8 +67,6 @@ export const site = {
     bookingConfigNote:
       'Add your direct booking and WhatsApp destinations in the site configuration.',
     backToTop: 'Back to top',
-    footerRegions: 'Raipur · Bhilai · Durg',
-    footerNationalReach: 'Across India',
     typewriterNote: 'tap, tap',
     keysSoundOn: 'Key sounds: on',
     keysSoundOff: 'Key sounds: off',
@@ -284,7 +282,7 @@ export const site = {
     headings: {
       explore: 'Explore',
       build: 'What we build',
-      reach: 'Find us',
+      reach: 'Contact us',
     },
     exploreLinks: [
       { label: 'AI Solutions', href: '#solutions' },

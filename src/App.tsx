@@ -852,8 +852,6 @@ function Footer() {
           </div>
           <div className="footer-column">
             <h2>{site.footer.headings.reach}</h2>
-            <span>{site.ui.footerRegions}</span>
-            <span>{site.ui.footerNationalReach}</span>
             {site.config.locations.map((location) => (
               <div key={location.name}>
                 <strong>{location.name}</strong>
