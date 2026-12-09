@@ -238,7 +238,7 @@ function Header() {
       </div>
       <header className="site-header">
         <a className="wordmark" href="#top" onClick={closeMenus} aria-label={site.ui.homeLinkLabel}>
-          {site.name.toUpperCase()}<span aria-hidden="true">®</span>
+          {site.name.toUpperCase()}<span aria-hidden="true"></span>
         </a>
         <nav className="desktop-nav" aria-label={site.ui.mainNavigation}>
           {site.navigation.slice(0, 2).map((item) => (
@@ -749,11 +749,9 @@ function About() {
       </div>
       <div className="industry-marquee" aria-hidden="true">
         <div className="marquee-track">
-          {[...site.about.industries, ...site.about.industries].map(
-            (industry, index) => (
-              <span key={`${industry}-${index}`}>{industry}</span>
-            ),
-          )}
+          {[...site.marquee, ...site.marquee].map((message, index) => (
+            <span key={`${message}-${index}`}>{message}</span>
+          ))}
         </div>
       </div>
     </section>
@@ -844,7 +842,7 @@ function Footer() {
           </div>
           <div className="footer-column">
             <h2>{site.footer.headings.build}</h2>
-            {site.solutions.cards.slice(0, 4).map((card) => (
+            {site.solutions.cards.map((card) => (
               <a key={card.number} href="#solutions">
                 {card.title}
               </a>

@@ -98,6 +98,13 @@ export const site = {
     'Hospitals and clinics',
     'Gyms',
   ],
+  marquee: [
+    'MNC Experience + IIIT NR Talent',
+    'Demo-Driven Clarity',
+    'Engineered for Speed',
+    'Days, Not Months',
+    'Outcomes Over Jargon',
+  ],
   hero: {
     eyebrow: 'INCUBATED AT IIIT NAYA RAIPUR',
     titleBefore: 'AI-First Tech &',
