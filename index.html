@@ -1,11 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#ffffff" />
-    <title>36 Project</title>
+    <script>
+      (function () {
+        try {
+          if (location.pathname !== '/') return;
+          var q = location.search;
+          var force = /[?&]intro=1/.test(q);
+          var off = /[?&]intro=0/.test(q);
+          var seen = sessionStorage.getItem('36p-intro') === '1';
+          var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var bot = /bot|crawl|spider|slurp|bingpreview/i.test(navigator.userAgent);
+          if (off || rm || bot || (seen && !force)) return;
+          document.documentElement.setAttribute('data-intro', 'pending');
+          setTimeout(function () {
+            document.documentElement.removeAttribute('data-intro');
+          }, 6000);
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html[data-intro='pending']::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        height: 100dvh;
+        background: #0a0a0a;
+        z-index: 2147483000;
+      }
+      html[data-intro='pending'] body {
+        overflow: hidden;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

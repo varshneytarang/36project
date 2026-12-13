@@ -7,6 +7,12 @@ export const site = {
   config: {
     phone: '+91 9329005277',
     email: 'Kishor@36project.in',
+    gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-CEBS45179H',
+    consentScope: 'regulated' as 'regulated' | 'everyone',
+    forms: {
+      enabled: true,
+      turnstileSiteKey: (import.meta.env.VITE_TURNSTILE_SITE_KEY || '') as string,
+    },
     bookingUrl: '',
     whatsappNumber: '919211808368',
     locations: [
@@ -44,10 +50,10 @@ export const site = {
     link: 'Book a demo',
   },
   navigation: [
-    { label: 'AI Solutions', href: '#solutions' },
-    { label: 'Services', href: '#how-we-work' },
-    { label: 'About Us', href: '#about' },
-    { label: 'Our Work', href: '#why-us' },
+    { label: 'AI Solutions', href: '/#solutions' },
+    { label: 'Services', href: '/#how-we-work' },
+    { label: 'About Us', href: '/#about' },
+    { label: 'Our Work', href: '/#why-us' },
   ],
   ui: {
     whoWeHelp: 'Who We Help',
@@ -119,7 +125,7 @@ export const site = {
   trust: [
     { title: 'Incubated at', detail: 'IIIT Naya Raipur' },
     { title: 'Built for', detail: 'Growing businesses' },
-    { title: 'Working with', detail: 'Businesses across India' },
+    { title: 'Working with', detail: 'Founders & Businesses' },
     { title: 'Serving', detail: 'Businesses across India' },
   ],
   solutions: {
@@ -292,9 +298,9 @@ export const site = {
       reach: 'Contact us',
     },
     exploreLinks: [
-      { label: 'AI Solutions', href: '#solutions' },
-      { label: 'How We Work', href: '#how-we-work' },
-      { label: 'About Us', href: '#about' },
+      { label: 'AI Solutions', href: '/#solutions' },
+      { label: 'How We Work', href: '/#how-we-work' },
+      { label: 'About Us', href: '/#about' },
     ],
     contactLabel: 'Get in touch',
     copyright: '© 36 Project. All rights reserved.',

@@ -5,6 +5,8 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  lazy,
+  Suspense,
   type Dispatch,
   type FormEvent,
   type MouseEventHandler,
@@ -13,12 +15,22 @@ import {
 } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { annotate } from 'rough-notation'
-import { Head } from 'vite-react-ssg'
 import { getBookingUrl, getWhatsAppUrl, site } from './content/site'
 import { gsap, ScrollTrigger } from './lib/gsap'
 import { useGSAP } from '@gsap/react'
 import { motionTokens } from './lib/motion'
 import { useLenisScroll } from './lib/lenis'
+import { useIntro } from './intro/introStore'
+import { Seo } from './seo/Seo'
+import { pages } from './seo/pages'
+import { Faq } from './components/Faq'
+import { DemoForm } from './components/DemoForm'
+import { Testimonials } from './components/Testimonials'
+import { ConsentBanner } from './analytics/ConsentBanner'
+import { trackPageView } from './analytics/ga'
+import { leadSchema } from './lib/leadSchema'
+
+const Intro = lazy(() => import('./intro/Intro'))
 
 const keySoundStorageKey = '36project-key-sound'
 const keySoundChangeEvent = '36project:key-sound-changed'
@@ -89,7 +101,7 @@ function handleBooking(name: string): MouseEventHandler<HTMLAnchorElement> {
 
 function ArrowIcon() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" className="arrow-icon">
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" className="arrow-icon">
       <path d="M3 10h13M10 4l6 6-6 6" />
     </svg>
   )
@@ -129,6 +141,7 @@ function TypewriterArt() {
       className="typewriter-art"
       viewBox="0 0 300 180"
       aria-hidden="true"
+      focusable="false"
       fill="none"
     >
       <path className="art-line" d="M102 16h96v70h-96z" />
@@ -237,8 +250,10 @@ function Header() {
         </a>
       </div>
       <header className="site-header">
-        <a className="wordmark" href="#top" onClick={closeMenus} aria-label={site.ui.homeLinkLabel}>
-          {site.name.toUpperCase()}<span aria-hidden="true"></span>
+        <a className="wordmark" href="/#top" onClick={closeMenus} aria-label={site.ui.homeLinkLabel}>
+          <span data-brand-36>{site.name.toUpperCase().slice(0, 2)}</span>
+          <span data-brand-word>{site.name.toUpperCase().slice(2)}</span>
+          <span aria-hidden="true"></span>
         </a>
         <nav className="desktop-nav" aria-label={site.ui.mainNavigation}>
           {site.navigation.slice(0, 2).map((item) => (
@@ -272,7 +287,7 @@ function Header() {
                 {site.whoWeHelp.map((item, index) => (
                   <a
                     key={item}
-                    href="#who-we-help"
+                    href="/#who-we-help"
                     onClick={closeMenus}
                     onKeyDown={(event) => {
                       const links = Array.from(
@@ -348,7 +363,7 @@ function Header() {
                 {item.label}
               </a>
             ))}
-            <a href="#who-we-help" onClick={closeMenus}>
+            <a href="/#who-we-help" onClick={closeMenus}>
               {site.ui.whoWeHelp}
             </a>
             {site.navigation.slice(2).map((item) => (
@@ -403,6 +418,7 @@ function TypedText({ text }: { text: string }) {
 
 function Hero() {
   const heroRef = useRef<HTMLElement>(null)
+  const intro = useIntro()
 
   useGSAP(
     () => {
@@ -416,6 +432,9 @@ function Hero() {
         stagger: motionTokens.heroCharacterDelay,
         ease: 'none',
       })
+      if (intro.phase === 'pending' || intro.phase === 'playing') {
+        timeline.pause(0)
+      }
       const finish = () => timeline.progress(1)
       document.addEventListener('pointerdown', finish)
       document.addEventListener('keydown', finish)
@@ -425,7 +444,7 @@ function Hero() {
         document.removeEventListener('keydown', finish)
       }
     },
-    { scope: heroRef },
+    { scope: heroRef, dependencies: [intro.phase] },
   )
 
   return (
@@ -437,6 +456,11 @@ function Hero() {
         </span>
       </div>
       <div className="hero-paper">
+        <img
+          className="hero-campus-image"
+          src="/images/campus-banner.png"
+          alt="A white campus building with a central dome and landscaped foreground."
+        />
         <div className="hero-stamp">
           <span className="stamp-star" aria-hidden="true">*</span>
           {site.hero.eyebrow}
@@ -482,7 +506,7 @@ function Hero() {
           </div>
         ))}
       </div>
-      <a className="scroll-cue" href="#solutions">
+      <a className="scroll-cue" href="/#solutions">
         {site.ui.scrollToExplore} <span aria-hidden="true">↓</span>
       </a>
     </section>
@@ -795,13 +819,18 @@ function Contact() {
             {site.finalCta.secondaryCta}
           </KeyButton>
         </div>
+        {site.config.forms.enabled && (
+          <div className="contact-form-sheet">
+            <DemoForm />
+          </div>
+        )}
         {!site.config.bookingUrl && site.config.whatsappNumber.length === 0 && (
           <p className="contact-config-note">
             {site.ui.bookingConfigNote}
           </p>
         )}
         <p className="contact-signoff">{site.finalCta.signoff}</p>
-        <svg className="signature-art" viewBox="0 0 280 60" aria-hidden="true">
+        <svg className="signature-art" viewBox="0 0 280 60" aria-hidden="true" focusable="false">
           <path d="M8 43c14-25 16-28 20-26 5 2-1 20-4 28 9-16 17-28 21-26 4 2-1 13-4 21 9-14 16-22 20-20 4 2-5 18-3 20 1 2 7-5 12-10 5 12 16 11 22 3 4-6-2-12-7-7-7 7-7 17-2 19 9 4 18-8 26-18-3 8-7 16-3 18 5 3 13-5 19-11 0 7 3 10 8 10 7 0 12-5 19-12 5 12 15 13 22 4 6-8-3-15-9-8-7 9-4 18 5 18 10 0 19-8 29-19-3 7-8 16-3 18 6 2 15-6 22-13" />
         </svg>
       </div>
@@ -829,7 +858,7 @@ function Footer() {
       <div className="section-wrap">
         <div className="footer-main">
           <div className="footer-brand">
-            <a className="footer-wordmark" href="#top">
+            <a className="footer-wordmark" href="/#top">
               {site.name.toUpperCase()}
             </a>
             <p>{site.footer.description}</p>
@@ -843,7 +872,7 @@ function Footer() {
           <div className="footer-column">
             <h2>{site.footer.headings.build}</h2>
             {site.solutions.cards.map((card) => (
-              <a key={card.number} href="#solutions">
+              <a key={card.number} href="/#solutions">
                 {card.title}
               </a>
             ))}
@@ -870,6 +899,14 @@ function Footer() {
             >
               {site.footer.contactLabel} <ArrowIcon />
             </a>
+            <a href="/privacy">Privacy Policy</a>
+            <button
+              type="button"
+              className="footer-cookie-settings"
+              onClick={() => window.dispatchEvent(new Event('36project:cookie-settings'))}
+            >
+              Cookie settings
+            </button>
           </div>
         </div>
         <div className="footer-bottom">
@@ -882,13 +919,13 @@ function Footer() {
               aria-pressed={keySoundEnabled}
               onClick={toggleKeySound}
             >
-              <svg aria-hidden="true" viewBox="0 0 24 18">
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 24 18">
                 <rect x="1" y="1" width="22" height="16" rx="1" />
                 <path d="M5 5h1m3 0h1m3 0h1m3 0h1M5 9h1m3 0h1m3 0h1m3 0h1M8 13h8" />
               </svg>
               {keySoundEnabled ? site.ui.keysSoundOn : site.ui.keysSoundOff}
             </button>
-            <a href="#top">{site.ui.backToTop} ↑</a>
+            <a href="/#top">{site.ui.backToTop} ↑</a>
           </div>
         </div>
       </div>
@@ -939,7 +976,9 @@ function DemoDialog({
   setSubmissionStatus: Dispatch<SetStateAction<DemoSubmissionStatus>>
 }) {
   const dialogRef = useRef<HTMLDivElement>(null)
+  const submissionStartedAt = useRef(0)
   const reduceMotion = useReducedMotion()
+  const [validationErrors, setValidationErrors] = useState<Record<string, string>>({})
 
   useIsomorphicLayoutEffect(() => {
     if (!open) return
@@ -948,6 +987,7 @@ function DemoDialog({
       document.activeElement instanceof HTMLElement ? document.activeElement : null
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    submissionStartedAt.current = Date.now()
     dialogRef.current?.querySelector<HTMLInputElement>('[name="name"]')?.focus()
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -985,6 +1025,25 @@ function DemoDialog({
     event.preventDefault()
     const form = event.currentTarget
     const formData = new FormData(form)
+    formData.set('_mountedAt', String(submissionStartedAt.current))
+    const validation = leadSchema.safeParse(Object.fromEntries(formData.entries()))
+    if (!validation.success) {
+      const nextErrors: Record<string, string> = {}
+      validation.error.issues.forEach((issue) => {
+        const key = String(issue.path[0] ?? '')
+        if (key) nextErrors[key] = issue.message
+      })
+      setValidationErrors(nextErrors)
+      return
+    }
+
+    if (Date.now() - submissionStartedAt.current < 3000) {
+      setValidationErrors({
+        form: 'Please wait a moment before sending your request.',
+      })
+      return
+    }
+
     const message = [
       site.whatsappMessage,
       `${site.demoDialog.fields.name}: ${String(formData.get('name') ?? '')}`,
@@ -993,27 +1052,32 @@ function DemoDialog({
       `${site.demoDialog.fields.challenge}: ${String(formData.get('challenge') ?? '')}`,
     ].join('\n')
 
-    if (site.config.demoFormEndpoint) {
-      setSubmissionStatus('submitting')
-      try {
-        const response = await fetch(site.config.demoFormEndpoint, {
-          method: 'POST',
-          body: formData,
-        })
-        if (!response.ok) {
-          throw new Error(`Demo request failed with status ${response.status}`)
-        }
-        setSubmissionStatus('success')
-      } catch (error) {
-        console.error('Demo request submission failed', error)
-        setSubmissionStatus('error')
+    setSubmissionStatus('submitting')
+    try {
+      const response = await fetch('/api/lead', {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' },
+      })
+      if (response.status === 503) {
+        window.open(
+          site.config.bookingUrl || getWhatsAppUrl(message),
+          '_blank',
+          'noopener,noreferrer',
+        )
+        onClose()
+        return
       }
-      return
+      if (!response.ok) {
+        const body = await response.json() as { error?: string }
+        throw new Error(body.error || `Demo request failed with status ${response.status}`)
+      }
+      const result = await response.json() as { redirect?: string }
+      window.location.assign(result.redirect || '/thank-you?lead=1')
+    } catch (error) {
+      console.error('Demo request submission failed', error)
+      setSubmissionStatus('error')
     }
-
-    const destination = site.config.bookingUrl || getWhatsAppUrl(message)
-    window.open(destination, '_blank', 'noopener,noreferrer')
-    onClose()
   }
 
   return (
@@ -1056,22 +1120,43 @@ function DemoDialog({
               </p>
             ) : (
               <form onSubmit={submitDemo}>
+                <input
+                  className="honeypot"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <label>
                   {site.demoDialog.fields.name}
                   <input name="name" type="text" autoComplete="name" required />
+                  {validationErrors.name && <small role="alert">{validationErrors.name}</small>}
                 </label>
                 <label>
                   {site.demoDialog.fields.whatsapp}
                   <input name="whatsapp" type="tel" autoComplete="tel" required />
+                  {validationErrors.whatsapp && <small role="alert">{validationErrors.whatsapp}</small>}
                 </label>
                 <label>
                   {site.demoDialog.fields.businessType}
-                  <input name="businessType" type="text" required />
+                  <select name="businessType" required defaultValue="">
+                    <option value="" disabled>Choose a business type</option>
+                    {[...site.whoWeHelp, 'Other'].map((businessType) => (
+                      <option key={businessType} value={businessType}>{businessType}</option>
+                    ))}
+                  </select>
+                  {validationErrors.businessType && <small role="alert">{validationErrors.businessType}</small>}
                 </label>
                 <label>
                   {site.demoDialog.fields.challenge}
-                  <textarea name="challenge" rows={3} required />
+                  <textarea name="challenge" rows={3} />
                 </label>
+                {validationErrors.form && (
+                  <p className="form-status form-status--error" role="alert">
+                    {validationErrors.form}
+                  </p>
+                )}
                 {submissionStatus === 'error' && (
                   <p className="form-status form-status--error" role="alert">
                     {site.demoDialog.submitError}{' '}
@@ -1106,7 +1191,21 @@ function Home() {
   const [demoOpen, setDemoOpen] = useState(false)
   const [submissionStatus, setSubmissionStatus] =
     useState<DemoSubmissionStatus>('idle')
+  const [introMounted, setIntroMounted] = useState(false)
+  const [appRoot, setAppRoot] = useState<HTMLElement | null>(null)
   const closeDemo = useCallback(() => setDemoOpen(false), [])
+
+  useEffect(() => {
+    setAppRoot(root.current)
+    if (document.documentElement.dataset.intro === 'pending') {
+      setIntroMounted(true)
+    }
+    if (window.location.hash) {
+      window.setTimeout(() => {
+        document.querySelector(window.location.hash)?.scrollIntoView()
+      }, 100)
+    }
+  }, [])
 
   useGSAP(
     () => {
@@ -1147,47 +1246,21 @@ function Home() {
       setDemoOpen(true)
     }
     window.addEventListener('36project:open-demo', openDialog)
-    return () => window.removeEventListener('36project:open-demo', openDialog)
+    trackPageView(window.location.pathname)
+    return () => {
+      window.removeEventListener('36project:open-demo', openDialog)
+    }
   }, [])
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: site.name,
-    url: site.url,
-    description: site.description,
-    areaServed: [
-      { '@type': 'Country', name: 'India' },
-    ],
-    ...(site.config.email ? { email: site.config.email } : {}),
-    ...(site.config.phone ? { telephone: site.config.phone } : {}),
-    address: site.config.locations.map((location) => ({
-      '@type': 'PostalAddress',
-      streetAddress: location.streetAddress,
-      addressLocality: location.addressLocality,
-      addressRegion: location.addressRegion,
-      postalCode: location.postalCode,
-      addressCountry: 'IN',
-    })),
-  }
-
   return (
+    <>
+      <Seo page={pages.home} />
+      {introMounted && (
+        <Suspense fallback={null}>
+          <Intro appRoot={appRoot} />
+        </Suspense>
+      )}
       <div ref={root} className="site-shell">
-        <Head>
-          <title>{site.title}</title>
-          <meta name="description" content={site.description} />
-          <link rel="canonical" href={site.url} />
-          <meta property="og:type" content="website" />
-          <meta property="og:title" content={site.title} />
-          <meta property="og:description" content={site.description} />
-          <meta property="og:url" content={site.url} />
-          <meta property="og:image" content={`${site.url}/og-card.svg`} />
-          <meta name="twitter:card" content="summary_large_image" />
-          <meta name="twitter:title" content={site.title} />
-          <meta name="twitter:description" content={site.description} />
-          <meta name="twitter:image" content={`${site.url}/og-card.svg`} />
-          <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
-        </Head>
         <a className="skip-link" href="#main">
           {site.ui.skipToContent}
         </a>
@@ -1199,10 +1272,13 @@ function Home() {
           <WhyUs />
           <Process />
           <About />
+          <Testimonials />
+          <Faq />
           <Contact />
         </main>
         <Footer />
         <MobileCtaBar />
+        <ConsentBanner />
         <DemoDialog
           open={demoOpen}
           onClose={closeDemo}
@@ -1210,6 +1286,7 @@ function Home() {
           setSubmissionStatus={setSubmissionStatus}
         />
       </div>
+    </>
   )
 }
 

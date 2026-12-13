@@ -1,0 +1,15 @@
+export const INTRO_TIMING = {
+  count: 0,
+  countEnd: 1.9,
+  lock: 1.9,
+  stamp: 2,
+  type: 2.3,
+  pencil: 2.95,
+  handoff: 3.6,
+  cleanup: 4.5,
+  skipReveal: 0.5,
+  mobileDuration: 3.4,
+  desktopDuration: 4.5,
+  skipButtonDelay: 0.6,
+  skipClickDelay: 0.8,
+} as const

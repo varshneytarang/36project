@@ -1,0 +1,354 @@
+.intro-overlay {
+  position: fixed;
+  z-index: 2147483000;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  user-select: none;
+}
+
+.intro-overlay * {
+  box-sizing: border-box;
+}
+
+.intro-skip {
+  position: absolute;
+  z-index: 20;
+  top: 1.25rem;
+  right: 1.25rem;
+  min-height: 44px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #ffffff;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.75rem;
+  opacity: 0;
+  pointer-events: none;
+  animation: intro-skip-show 0.01ms steps(1) 0.6s forwards;
+}
+
+.intro-skip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+@keyframes intro-skip-show {
+  to {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.intro-cursor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.6em;
+  height: 0.9em;
+  transform: translate(-50%, -50%);
+  background: #ffffff;
+}
+
+.intro-odometer {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  height: 0.9em;
+  transform: translate(-50%, -50%);
+  align-items: flex-start;
+  justify-content: center;
+  font-size: clamp(6rem, min(28vw, 38vh), 22rem);
+  line-height: 0.9;
+}
+
+.intro-odometer-column {
+  width: 0.75em;
+  height: 0.9em;
+  overflow: hidden;
+  text-align: center;
+}
+
+.intro-odometer-stack {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.intro-odometer-cell {
+  display: block;
+  width: 0.75em;
+  height: 0.9em;
+  flex: 0 0 0.9em;
+}
+
+.intro-tap-caption {
+  position: absolute;
+  bottom: 3.2rem;
+  left: 1.5rem;
+  font-family: 'Covered By Your Grace', cursive;
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  color: #ffffff;
+  opacity: 0;
+}
+
+.intro-progress {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  height: 1px;
+  background: #5c5c5c;
+  overflow: hidden;
+}
+
+.intro-progress-fill {
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  background: #ffffff;
+  will-change: transform;
+}
+
+.intro-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image:
+    radial-gradient(circle at 20% 30%, #ffffff 0 0.5px, transparent 0.7px),
+    radial-gradient(circle at 70% 60%, #ffffff 0 0.5px, transparent 0.7px);
+  background-size: 3px 3px, 5px 5px;
+  animation: intro-grain 1s steps(8) infinite;
+  pointer-events: none;
+}
+
+@keyframes intro-grain {
+  0% { background-position: 0 0, 1px 2px; }
+  25% { background-position: 3px 1px, 4px 0; }
+  50% { background-position: 1px 4px, 2px 3px; }
+  75% { background-position: 5px 2px, 0 5px; }
+  100% { background-position: 0 0, 1px 2px; }
+}
+
+.intro-perforations {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  opacity: 0.5;
+  background: radial-gradient(circle, #ffffff 2px, transparent 2.5px) 0 0 / 14px 14px repeat-y;
+  pointer-events: none;
+}
+
+.intro-perforations--left {
+  left: 0.75rem;
+}
+
+.intro-perforations--right {
+  right: 0.75rem;
+}
+
+.intro-ring-stage {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 78vh, 640px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.intro-stamp-ring {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+.intro-ring-outer,
+.intro-ring-inner,
+.intro-ring-pulse {
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.intro-ring-inner {
+  stroke-width: 1;
+}
+
+.intro-ring-pulse {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+.intro-ring-text {
+  fill: #ffffff;
+  stroke: none;
+  font-family: 'Courier Prime', monospace;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.intro-ring-text text {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.intro-lockup {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 14%;
+  width: min(540px, 70vw);
+  transform: translateX(-50%);
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.intro-project {
+  display: block;
+  min-height: 1.2em;
+  font-family: 'Special Elite', monospace;
+  font-size: clamp(2.2rem, 7vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: 0.42em;
+  white-space: nowrap;
+}
+
+.intro-project-letter {
+  display: inline-block;
+  will-change: opacity;
+}
+
+.intro-project-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.9em;
+  margin-left: 0.08em;
+  background: #ffffff;
+  vertical-align: -0.08em;
+}
+
+.intro-pencil-lockup {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.intro-pencil-art {
+  display: block;
+  width: 100%;
+  height: 34px;
+  overflow: visible;
+}
+
+.intro-pencil-path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.intro-pencil-sprite {
+  fill: #ffffff;
+  stroke: #ffffff;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  will-change: transform, opacity;
+}
+
+.intro-tear {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  height: 100dvh;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.intro-tear-ink {
+  position: absolute;
+  inset: 0;
+  background: #0a0a0a;
+}
+
+.intro-tear-edge {
+  position: absolute;
+  bottom: -27px;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  fill: #0a0a0a;
+}
+
+.intro-tear-perforations {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  background: radial-gradient(circle at 7px 7px, #ffffff 2px, transparent 2.5px) 0 0 / 14px 14px repeat-x;
+  opacity: 0.5;
+}
+
+.intro-debug {
+  position: absolute;
+  z-index: 50;
+  right: 1rem;
+  bottom: 1rem;
+  width: min(420px, calc(100vw - 2rem));
+  padding: 0.7rem;
+  border: 1px solid #ffffff;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.65rem;
+}
+
+.intro-debug input {
+  width: 100%;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 767px) {
+  .intro-grain {
+    display: none;
+  }
+
+  .intro-ring-stage {
+    width: min(78vw, 78vh);
+  }
+
+  .intro-lockup {
+    bottom: 16%;
+  }
+
+  .intro-project {
+    font-size: clamp(2rem, 10vw, 3.8rem);
+  }
+
+  .intro-tap-caption {
+    bottom: 3.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay,
+  .intro-overlay * {
+    animation: none !important;
+  }
+}
