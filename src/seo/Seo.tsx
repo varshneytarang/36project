@@ -7,16 +7,82 @@ export function Seo({ page }: { page: PageSeo }) {
   const image = page.ogImage
     ? new URL(page.ogImage, site.url).href
     : `${site.url}/og-card.png`
-  const jsonLd = page.path === '/' ? {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: site.name,
-    url: site.url,
-    description: site.description,
-    areaServed: [{ '@type': 'Country', name: 'India' }],
-    ...(site.config.email ? { email: site.config.email } : {}),
-    ...(site.config.phone ? { telephone: site.config.phone } : {}),
-  } : null
+  const pageTitle = page.path === '/' ? site.name : page.title.replace(/ \| 36 Project$/, '')
+  const breadcrumbList = !page.noindex
+    ? {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${site.url}/`,
+          },
+          ...(page.path !== '/'
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: pageTitle,
+                  item: url,
+                },
+              ]
+            : []),
+        ],
+      }
+    : null
+
+  const jsonLd =
+    page.path === '/'
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Organization',
+              '@id': `${site.url}/#organization`,
+              name: site.name,
+              legalName: '36project',
+              url: site.url,
+              logo: `${site.url}/favicon.svg`,
+              email: site.config.email,
+              telephone: site.config.phone,
+              areaServed: [{ '@type': 'Country', name: 'India' }],
+            },
+            {
+              '@type': 'WebSite',
+              '@id': `${site.url}/#website`,
+              url: site.url,
+              name: site.name,
+              publisher: { '@id': `${site.url}/#organization` },
+              inLanguage: 'en-IN',
+            },
+            {
+              '@type': 'ProfessionalService',
+              '@id': `${site.url}/#service`,
+              name: site.name,
+              url: site.url,
+              description: site.description,
+              email: site.config.email,
+              telephone: site.config.phone,
+              areaServed: [{ '@type': 'Country', name: 'India' }],
+              address: site.config.locations.map((loc) => ({
+                '@type': 'PostalAddress',
+                streetAddress: loc.streetAddress,
+                addressLocality: loc.addressLocality,
+                addressRegion: loc.addressRegion,
+                postalCode: loc.postalCode,
+                addressCountry: 'IN',
+              })),
+            },
+            ...(breadcrumbList ? [breadcrumbList] : []),
+          ],
+        }
+      : breadcrumbList
+        ? {
+            '@context': 'https://schema.org',
+            '@graph': [breadcrumbList],
+          }
+        : null
 
   return (
     <>
