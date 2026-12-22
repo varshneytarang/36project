@@ -460,6 +460,9 @@ function Hero() {
           className="hero-campus-image"
           src="/images/campus-banner.png"
           alt="A white campus building with a central dome and landscaped foreground."
+          width={612}
+          height={326}
+          decoding="async"
         />
         <div className="hero-stamp">
           <span className="stamp-star" aria-hidden="true">*</span>

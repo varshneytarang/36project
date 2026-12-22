@@ -89,6 +89,12 @@ export default function Privacy() {
             The owner should update this page when the site’s forms, analytics, providers or
             storage behavior changes. The date at the top indicates the last policy review.
           </p>
+          <nav className="utility-links" aria-label="Site navigation">
+            <a href="/">Back to the home page</a>
+            <a href="/#solutions">AI Solutions</a>
+            <a href="/#how-we-work">How We Work</a>
+            <a href="/#about">About Us</a>
+          </nav>
         </article>
         <ConsentBanner />
       </main>
