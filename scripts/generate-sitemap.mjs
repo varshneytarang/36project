@@ -50,12 +50,20 @@ try {
 } catch {
   // Try the already-canonical 404 location below.
 }
-await copyNamedPage('privacy.html', 'privacy')
-await copyNamedPage('thank-you.html', 'thank-you')
+const namedPages = [
+  ['privacy.html', 'privacy'],
+  ['thank-you.html', 'thank-you'],
+  ['about.html', 'about'],
+  ['solutions/ai-automation-india.html', 'solutions/ai-automation-india'],
+  ['solutions/custom-crm-erp-india.html', 'solutions/custom-crm-erp-india'],
+  ['guides/whatsapp-ai-chatbot-crm-india.html', 'guides/whatsapp-ai-chatbot-crm-india'],
+  ['guides/custom-crm-vs-saas-indian-smbs.html', 'guides/custom-crm-vs-saas-indian-smbs'],
+]
 
-for (const flatPage of ['privacy.html', 'thank-you.html']) {
+for (const [sourceName, targetDirectory] of namedPages) {
+  await copyNamedPage(sourceName, targetDirectory)
   try {
-    await unlink(resolve(fileURLToPath(new URL('../dist/', import.meta.url)), flatPage))
+    await unlink(resolve(fileURLToPath(new URL('../dist/', import.meta.url)), sourceName))
   } catch {
     // It was already removed or not generated.
   }

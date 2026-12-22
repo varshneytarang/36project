@@ -18,17 +18,12 @@ export default function Privacy() {
         <article className="privacy-sheet" id="privacy-content">
           <span className="eyebrow">Privacy Policy</span>
           <h1>Privacy Policy</h1>
-          <p className="privacy-updated">Last updated: 13 December 2026</p>
-          <aside className="privacy-template-notice">
-            <strong>Template — review before publishing.</strong> This page describes the
-            website code and configuration currently known. Confirm the active providers,
-            retention period and legal details, then have the policy reviewed.
-          </aside>
+          <p className="privacy-updated">Last updated: 23 December 2026</p>
 
           <h2>Who we are</h2>
           <p>
-            36 Project is an AI-first technology and automation studio. The legal entity name
-            still needs owner confirmation. Contact us at{' '}
+            36 Project (legal entity: 36project) is an AI-first technology and automation studio
+            incubated at IIIT Naya Raipur. Contact us at{' '}
             <a href={`mailto:${site.config.email}`}>{site.config.email}</a>. Main office: Plot
             No. 7, near Purkhoti Muktangan, Sector 24, Atal Nagar-Nava Raipur, Uparwara,
             Chhattisgarh 493661.
@@ -77,8 +72,8 @@ export default function Privacy() {
 
           <h2>Retention and your requests</h2>
           <p>
-            The site code does not specify how long the team or selected delivery provider keeps
-            demo requests. The owner must set and publish a retention period. To ask about
+            We retain demo request details for 24 months after our last contact with you, unless
+            a longer period is required by law or you request earlier deletion. To ask about
             information you submitted, or to request access, correction or deletion, email{' '}
             <a href={`mailto:${site.config.email}`}>{site.config.email}</a>. You can change an
             analytics consent choice from the Cookie settings link in the footer.
@@ -89,6 +84,12 @@ export default function Privacy() {
             The owner should update this page when the site’s forms, analytics, providers or
             storage behavior changes. The date at the top indicates the last policy review.
           </p>
+          <nav className="utility-links" aria-label="Site navigation">
+            <a href="/">Back to the home page</a>
+            <a href="/#solutions">AI Solutions</a>
+            <a href="/#how-we-work">How We Work</a>
+            <a href="/#about">About Us</a>
+          </nav>
         </article>
         <ConsentBanner />
       </main>

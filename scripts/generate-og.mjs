@@ -1,8 +1,8 @@
 import { copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { Resvg } from '@resvg/resvg-js'
 
-const publicImage = new URL('../public/og-card-placeholder.png', import.meta.url)
-const distImage = new URL('../dist/og-card-placeholder.png', import.meta.url)
+const publicImage = new URL('../public/og-card.png', import.meta.url)
+const distImage = new URL('../dist/og-card.png', import.meta.url)
 await mkdir(new URL('../dist/', import.meta.url), { recursive: true })
 
 try {

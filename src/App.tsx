@@ -460,6 +460,9 @@ function Hero() {
           className="hero-campus-image"
           src="/images/campus-banner.png"
           alt="A white campus building with a central dome and landscaped foreground."
+          width={612}
+          height={326}
+          decoding="async"
         />
         <div className="hero-stamp">
           <span className="stamp-star" aria-hidden="true">*</span>
@@ -864,13 +867,18 @@ function Footer() {
             <p>{site.footer.description}</p>
           </div>
           <div className="footer-column">
-            <h2>{site.footer.headings.explore}</h2>
+            <p className="footer-heading">{site.footer.headings.explore}</p>
             {site.footer.exploreLinks.map((item) => (
               <a href={item.href} key={item.label}>{item.label}</a>
             ))}
+            <a href="/about">About 36 Project</a>
+            <a href="/solutions/ai-automation-india">AI Automation Guide</a>
+            <a href="/solutions/custom-crm-erp-india">Custom CRM &amp; ERP Guide</a>
+            <a href="/guides/whatsapp-ai-chatbot-crm-india">WhatsApp AI Chatbot Guide</a>
+            <a href="/guides/custom-crm-vs-saas-indian-smbs">Custom CRM vs SaaS</a>
           </div>
           <div className="footer-column">
-            <h2>{site.footer.headings.build}</h2>
+            <p className="footer-heading">{site.footer.headings.build}</p>
             {site.solutions.cards.map((card) => (
               <a key={card.number} href="/#solutions">
                 {card.title}
@@ -878,7 +886,7 @@ function Footer() {
             ))}
           </div>
           <div className="footer-column">
-            <h2>{site.footer.headings.reach}</h2>
+            <p className="footer-heading">{site.footer.headings.reach}</p>
             {site.config.locations.map((location) => (
               <div key={location.name}>
                 <strong>{location.name}</strong>

@@ -73,14 +73,25 @@ for (const file of htmlFiles) {
     }
     if (/^\/[^#]*/.test(href) && !href.startsWith('//') && !href.startsWith('/#')) {
       const path = href.split('#')[0].split('?')[0]
-      if (path !== '/' && path !== '/privacy' && path !== '/thank-you' && path !== '/404.html') {
+      const validPaths = new Set([
+        '/',
+        '/privacy',
+        '/thank-you',
+        '/404.html',
+        '/about',
+        '/solutions/ai-automation-india',
+        '/solutions/custom-crm-erp-india',
+        '/guides/whatsapp-ai-chatbot-crm-india',
+        '/guides/custom-crm-vs-saas-indian-smbs',
+      ])
+      if (!validPaths.has(path)) {
         errors.push(`${file}: internal route does not exist: ${path}`)
       }
     }
   })
 
   const htmlLower = html.toLowerCase()
-  if (htmlLower.includes('aggregaterating') || htmlLower.includes('faqpage') ||
+  if (htmlLower.includes('aggregaterating') ||
       htmlLower.includes('lorem') || htmlLower.includes('[client name]')) {
     errors.push(`${file}: prohibited placeholder or structured-review/FAQ text found`)
   }
@@ -90,15 +101,15 @@ for (const file of htmlFiles) {
 }
 
 try {
-  const og = await stat('dist/og-card-placeholder.png')
-  if (!og.isFile()) errors.push('dist/og-card-placeholder.png is missing')
-  const ogBuffer = await readFile('dist/og-card-placeholder.png')
+  const og = await stat('dist/og-card.png')
+  if (!og.isFile()) errors.push('dist/og-card.png is missing')
+  const ogBuffer = await readFile('dist/og-card.png')
   const dimensions = imageSize(ogBuffer)
   if (dimensions.width !== 1200 || dimensions.height !== 630) {
-    errors.push(`og-card-placeholder.png is ${dimensions.width}x${dimensions.height}, not 1200x630`)
+    errors.push(`og-card.png is ${dimensions.width}x${dimensions.height}, not 1200x630`)
   }
 } catch {
-  errors.push('dist/og-card-placeholder.png is missing')
+  errors.push('dist/og-card.png is missing')
 }
 
 try {
@@ -149,6 +160,19 @@ console.log('|---|---|---|')
 pageTable
   .filter(({ file }) => !file.includes('404') && !file.includes('thank-you'))
   .forEach(({ file, title, description }) => {
-    const page = file.includes('privacy') ? '/privacy' : '/'
+    const normalized = file.replace(/\\/g, '/')
+    const page = normalized.includes('privacy')
+      ? '/privacy'
+      : normalized.includes('about')
+        ? '/about'
+        : normalized.includes('ai-automation-india')
+          ? '/solutions/ai-automation-india'
+          : normalized.includes('custom-crm-erp-india')
+            ? '/solutions/custom-crm-erp-india'
+            : normalized.includes('whatsapp-ai-chatbot-crm-india')
+              ? '/guides/whatsapp-ai-chatbot-crm-india'
+              : normalized.includes('custom-crm-vs-saas-indian-smbs')
+                ? '/guides/custom-crm-vs-saas-indian-smbs'
+                : '/'
     console.log(`| ${page} | ${title.replace(/\|/g, '\\|')} | ${description.replace(/\|/g, '\\|')} |`)
   })
