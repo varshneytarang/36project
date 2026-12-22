@@ -51,6 +51,7 @@ try {
   // Try the already-canonical 404 location below.
 }
 const namedPages = [
+  ['book.html', 'book'],
   ['privacy.html', 'privacy'],
   ['thank-you.html', 'thank-you'],
   ['about.html', 'about'],

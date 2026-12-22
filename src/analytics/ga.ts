@@ -89,6 +89,22 @@ export function trackWhatsappClick(linkLocation: string) {
   gtag('event', 'whatsapp_click', { link_location: linkLocation })
 }
 
+export function trackBookCallClick(location: string) {
+  if (!consentResolved || !analyticsGranted) return
+  if (!analyticsLoaded) loadAnalytics()
+  if (!analyticsLoaded) return
+  gtag('event', 'book_call_click', { link_location: location })
+}
+
+export function fireCalendlyLead() {
+  if (sessionStorage.getItem('36p-calendly-lead') === '1') return
+  if (!consentResolved || !analyticsGranted) return
+  if (!analyticsLoaded) loadAnalytics()
+  if (!analyticsLoaded) return
+  sessionStorage.setItem('36p-calendly-lead', '1')
+  gtag('event', 'generate_lead', { method: 'calendly' })
+}
+
 export function fireGenerateLead() {
   if (sessionStorage.getItem('36p-lead-counted') === '1') return
   if (!consentResolved) {
