@@ -70,6 +70,29 @@ export default function Privacy() {
             Google Fonts.
           </p>
 
+          <h2>Booking calls via Calendly</h2>
+          <p>
+            The <a href="/book">booking page</a> embeds a scheduling widget provided by Calendly
+            (Calendly LLC, 271 17th St NW, Atlanta, GA 30363, USA). When you book a call, Calendly
+            collects the information you enter — typically your name, email address and any
+            answers to pre-booking questions — to create a calendar event and send confirmation
+            emails. Calendly may also set cookies and collect device information as described in
+            its own{' '}
+            <a href="https://calendly.com/privacy" target="_blank" rel="noreferrer">
+              privacy policy
+            </a>.
+          </p>
+          <p>
+            36 Project receives the booking details Calendly forwards and uses them to prepare for
+            and conduct the discovery call. We retain that information for 24 months after our
+            last contact with you. Calendly displays its own cookie notice inside the booking
+            widget. To exercise rights over information held by Calendly, contact Calendly
+            directly at{' '}
+            <a href="https://calendly.com/privacy" target="_blank" rel="noreferrer">
+              calendly.com/privacy
+            </a>.
+          </p>
+
           <h2>Retention and your requests</h2>
           <p>
             We retain demo request details for 24 months after our last contact with you, unless

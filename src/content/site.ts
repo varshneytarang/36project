@@ -13,7 +13,8 @@ export const site = {
       enabled: true,
       turnstileSiteKey: (import.meta.env.VITE_TURNSTILE_SITE_KEY || '') as string,
     },
-    bookingUrl: '',
+    bookingUrl: '/book',
+    calendlyUrl: 'https://calendly.com/36project-in/30min',
     whatsappNumber: '919211808368',
     locations: [
       {

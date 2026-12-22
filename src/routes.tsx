@@ -1,5 +1,6 @@
 import type { RouteRecord } from 'vite-react-ssg'
 import App from './App'
+import BookPage from './pages/BookPage'
 import ContentPage from './pages/ContentPage'
 import Privacy from './pages/Privacy'
 import ThankYou from './pages/ThankYou'
@@ -9,6 +10,10 @@ export const routes: RouteRecord[] = [
   {
     path: '/',
     element: <App />,
+  },
+  {
+    path: '/book',
+    element: <BookPage />,
   },
   {
     path: '/solutions/ai-automation-india',

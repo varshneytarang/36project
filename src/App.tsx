@@ -28,6 +28,7 @@ import { DemoForm } from './components/DemoForm'
 import { Testimonials } from './components/Testimonials'
 import { ConsentBanner } from './analytics/ConsentBanner'
 import { trackPageView } from './analytics/ga'
+import { openCalendlyPopup } from './components/CalendlyWidget'
 import { leadSchema } from './lib/leadSchema'
 
 const Intro = lazy(() => import('./intro/Intro'))
@@ -92,6 +93,14 @@ function playKeySound() {
 function handleBooking(name: string): MouseEventHandler<HTMLAnchorElement> {
   return (event) => {
     trackCta(name)
+    // If a Calendly URL is configured, open the popup and stay on the page.
+    // The href="/book" fallback navigates normally if the popup fails.
+    if (site.config.calendlyUrl) {
+      event.preventDefault()
+      openCalendlyPopup(name)
+      return
+    }
+    // Legacy: open the on-page demo dialog when no Calendly URL is set.
     if (site.config.demoFormEndpoint || !site.config.bookingUrl) {
       event.preventDefault()
       window.dispatchEvent(new Event('36project:open-demo'))
@@ -872,6 +881,7 @@ function Footer() {
               <a href={item.href} key={item.label}>{item.label}</a>
             ))}
             <a href="/about">About 36 Project</a>
+            <a href="/book">Book a Free Demo</a>
             <a href="/solutions/ai-automation-india">AI Automation Guide</a>
             <a href="/solutions/custom-crm-erp-india">Custom CRM &amp; ERP Guide</a>
             <a href="/guides/whatsapp-ai-chatbot-crm-india">WhatsApp AI Chatbot Guide</a>

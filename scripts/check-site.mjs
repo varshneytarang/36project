@@ -75,6 +75,7 @@ for (const file of htmlFiles) {
       const path = href.split('#')[0].split('?')[0]
       const validPaths = new Set([
         '/',
+        '/book',
         '/privacy',
         '/thank-you',
         '/404.html',
@@ -142,6 +143,7 @@ try {
   const sitemap = await readFile('dist/sitemap.xml', 'utf8')
   if (!sitemap.includes('https://www.36project.in/')) errors.push('Sitemap missing home URL')
   if (!sitemap.includes('https://www.36project.in/privacy')) errors.push('Sitemap missing privacy URL')
+  if (!sitemap.includes('https://www.36project.in/book')) errors.push('Sitemap missing /book URL')
   if (sitemap.includes('/404') || sitemap.includes('/thank-you')) errors.push('Sitemap includes excluded page')
 } catch {
   errors.push('dist/sitemap.xml is missing')
@@ -163,8 +165,10 @@ pageTable
     const normalized = file.replace(/\\/g, '/')
     const page = normalized.includes('privacy')
       ? '/privacy'
-      : normalized.includes('about')
-        ? '/about'
+      : normalized.includes('book')
+        ? '/book'
+        : normalized.includes('about')
+          ? '/about'
         : normalized.includes('ai-automation-india')
           ? '/solutions/ai-automation-india'
           : normalized.includes('custom-crm-erp-india')

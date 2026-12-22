@@ -2138,3 +2138,111 @@ a:focus-visible {
     animation: none;
   }
 }
+
+/* =========================================================
+   /book page & Calendly embed
+   ========================================================= */
+
+.book-page {
+  align-items: start;
+}
+
+.book-sheet {
+  width: min(760px, calc(100% - 2rem));
+  font-family: var(--font-body);
+}
+
+.book-sheet h1 {
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+}
+
+.book-intro {
+  font-size: 1.05rem;
+  max-width: 60ch;
+  margin: 0.75rem 0 0.5rem;
+}
+
+.book-meta {
+  font-size: 0.95rem;
+  color: var(--graphite);
+  max-width: 60ch;
+  margin: 0 0 1.75rem;
+}
+
+.book-fallback {
+  margin: 1rem 0 1.5rem;
+  font-size: 0.9rem;
+  color: var(--graphite);
+}
+
+.book-fallback a {
+  color: var(--ink);
+  text-underline-offset: 3px;
+}
+
+/* Calendly embed wrapper */
+.calendly-embed-wrap {
+  position: relative;
+  margin: 0 0 0.5rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+  min-height: 700px;
+}
+
+/* Loading placeholder — reserves space, prevents CLS */
+.calendly-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--shade);
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.calendly-inline-container.is-loaded ~ .calendly-loading,
+.calendly-loading:has(+ .calendly-inline-container.is-loaded) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.calendly-loading-text {
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  color: var(--graphite);
+  letter-spacing: 0.03em;
+}
+
+.calendly-inline-container {
+  width: 100%;
+}
+
+/* Error fallback */
+.calendly-error {
+  padding: 2rem;
+  border: 1.5px dashed var(--rule);
+  text-align: center;
+}
+
+.calendly-error p {
+  margin-bottom: 1rem;
+  color: var(--graphite);
+}
+
+@media (max-width: 600px) {
+  .book-sheet {
+    width: calc(100% - 1rem);
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .calendly-embed-wrap {
+    min-height: 630px;
+  }
+
+  .calendly-inline-container {
+    height: 630px !important;
+  }
+}

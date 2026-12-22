@@ -83,7 +83,7 @@ export default function ContentPage({ pageKey }: { pageKey: keyof typeof pages }
           ))}
 
           <div className="utility-actions" style={{ marginTop: '2rem' }}>
-            <a className="key-button" href="/#contact">
+            <a className="key-button" href="/book">
               Book a Free Demo
               <svg aria-hidden="true" focusable="false" className="arrow-icon" viewBox="0 0 20 20"><path d="M3 10h13M10 4l6 6-6 6" /></svg>
             </a>

@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 import { Seo } from '../seo/Seo'
 import { pages } from '../seo/pages'
-import { getWhatsAppUrl } from '../content/site'
 import { ConsentBanner } from '../analytics/ConsentBanner'
 import { trackPageView } from '../analytics/ga'
 
@@ -26,7 +25,7 @@ export default function NotFound() {
             <a href="/#about">About Us</a>
             <a href="/">Back to the home page</a>
           </nav>
-          <a className="key-button" href={getWhatsAppUrl()} target="_blank" rel="noreferrer">
+          <a className="key-button" href="/book">
             Book a Free Demo
             <svg aria-hidden="true" focusable="false" className="arrow-icon" viewBox="0 0 20 20"><path d="M3 10h13M10 4l6 6-6 6" /></svg>
           </a>

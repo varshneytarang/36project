@@ -49,6 +49,12 @@ export const pages = {
     description:
       '36 Project (36project) is an AI-first tech and automation studio incubated at IIIT Naya Raipur, building practical tools for Indian businesses.',
   },
+  book: {
+    path: '/book',
+    title: 'Book a Free Discovery Call | 36 Project',
+    description:
+      'Book a free 30-minute discovery call with 36 Project. We explore your operations, find the bottleneck and show what an AI or software prototype could look like.',
+  },
   thankYou: {
     path: '/thank-you',
     title: 'Thank you | 36 Project',
