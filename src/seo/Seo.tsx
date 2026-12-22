@@ -6,7 +6,7 @@ export function Seo({ page }: { page: PageSeo }) {
   const url = `https://www.36project.in${page.path === '/' ? '' : page.path}`
   const image = page.ogImage
     ? new URL(page.ogImage, site.url).href
-    : `${site.url}/og-card-placeholder.png`
+    : `${site.url}/og-card.png`
   const jsonLd = page.path === '/' ? {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',

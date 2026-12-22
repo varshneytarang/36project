@@ -90,15 +90,15 @@ for (const file of htmlFiles) {
 }
 
 try {
-  const og = await stat('dist/og-card-placeholder.png')
-  if (!og.isFile()) errors.push('dist/og-card-placeholder.png is missing')
-  const ogBuffer = await readFile('dist/og-card-placeholder.png')
+  const og = await stat('dist/og-card.png')
+  if (!og.isFile()) errors.push('dist/og-card.png is missing')
+  const ogBuffer = await readFile('dist/og-card.png')
   const dimensions = imageSize(ogBuffer)
   if (dimensions.width !== 1200 || dimensions.height !== 630) {
-    errors.push(`og-card-placeholder.png is ${dimensions.width}x${dimensions.height}, not 1200x630`)
+    errors.push(`og-card.png is ${dimensions.width}x${dimensions.height}, not 1200x630`)
   }
 } catch {
-  errors.push('dist/og-card-placeholder.png is missing')
+  errors.push('dist/og-card.png is missing')
 }
 
 try {

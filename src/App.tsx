@@ -867,13 +867,13 @@ function Footer() {
             <p>{site.footer.description}</p>
           </div>
           <div className="footer-column">
-            <h2>{site.footer.headings.explore}</h2>
+            <p className="footer-heading">{site.footer.headings.explore}</p>
             {site.footer.exploreLinks.map((item) => (
               <a href={item.href} key={item.label}>{item.label}</a>
             ))}
           </div>
           <div className="footer-column">
-            <h2>{site.footer.headings.build}</h2>
+            <p className="footer-heading">{site.footer.headings.build}</p>
             {site.solutions.cards.map((card) => (
               <a key={card.number} href="/#solutions">
                 {card.title}
@@ -881,7 +881,7 @@ function Footer() {
             ))}
           </div>
           <div className="footer-column">
-            <h2>{site.footer.headings.reach}</h2>
+            <p className="footer-heading">{site.footer.headings.reach}</p>
             {site.config.locations.map((location) => (
               <div key={location.name}>
                 <strong>{location.name}</strong>
