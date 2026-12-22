@@ -871,6 +871,11 @@ function Footer() {
             {site.footer.exploreLinks.map((item) => (
               <a href={item.href} key={item.label}>{item.label}</a>
             ))}
+            <a href="/about">About 36 Project</a>
+            <a href="/solutions/ai-automation-india">AI Automation Guide</a>
+            <a href="/solutions/custom-crm-erp-india">Custom CRM &amp; ERP Guide</a>
+            <a href="/guides/whatsapp-ai-chatbot-crm-india">WhatsApp AI Chatbot Guide</a>
+            <a href="/guides/custom-crm-vs-saas-indian-smbs">Custom CRM vs SaaS</a>
           </div>
           <div className="footer-column">
             <p className="footer-heading">{site.footer.headings.build}</p>

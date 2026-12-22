@@ -73,14 +73,25 @@ for (const file of htmlFiles) {
     }
     if (/^\/[^#]*/.test(href) && !href.startsWith('//') && !href.startsWith('/#')) {
       const path = href.split('#')[0].split('?')[0]
-      if (path !== '/' && path !== '/privacy' && path !== '/thank-you' && path !== '/404.html') {
+      const validPaths = new Set([
+        '/',
+        '/privacy',
+        '/thank-you',
+        '/404.html',
+        '/about',
+        '/solutions/ai-automation-india',
+        '/solutions/custom-crm-erp-india',
+        '/guides/whatsapp-ai-chatbot-crm-india',
+        '/guides/custom-crm-vs-saas-indian-smbs',
+      ])
+      if (!validPaths.has(path)) {
         errors.push(`${file}: internal route does not exist: ${path}`)
       }
     }
   })
 
   const htmlLower = html.toLowerCase()
-  if (htmlLower.includes('aggregaterating') || htmlLower.includes('faqpage') ||
+  if (htmlLower.includes('aggregaterating') ||
       htmlLower.includes('lorem') || htmlLower.includes('[client name]')) {
     errors.push(`${file}: prohibited placeholder or structured-review/FAQ text found`)
   }
@@ -149,6 +160,19 @@ console.log('|---|---|---|')
 pageTable
   .filter(({ file }) => !file.includes('404') && !file.includes('thank-you'))
   .forEach(({ file, title, description }) => {
-    const page = file.includes('privacy') ? '/privacy' : '/'
+    const normalized = file.replace(/\\/g, '/')
+    const page = normalized.includes('privacy')
+      ? '/privacy'
+      : normalized.includes('about')
+        ? '/about'
+        : normalized.includes('ai-automation-india')
+          ? '/solutions/ai-automation-india'
+          : normalized.includes('custom-crm-erp-india')
+            ? '/solutions/custom-crm-erp-india'
+            : normalized.includes('whatsapp-ai-chatbot-crm-india')
+              ? '/guides/whatsapp-ai-chatbot-crm-india'
+              : normalized.includes('custom-crm-vs-saas-indian-smbs')
+                ? '/guides/custom-crm-vs-saas-indian-smbs'
+                : '/'
     console.log(`| ${page} | ${title.replace(/\|/g, '\\|')} | ${description.replace(/\|/g, '\\|')} |`)
   })

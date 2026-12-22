@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { useState } from 'react'
 
-const faqs = [
+export const faqs = [
   {
     question: 'What does 36 Project build?',
     answer:
