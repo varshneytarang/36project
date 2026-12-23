@@ -1,28 +1,63 @@
 /**
  * CalendlyWidget
  *
- * Handles three responsibilities:
- *   1. Lazy-loading the Calendly widget script exactly once per page lifecycle
- *   2. Rendering an inline embed (used on /book)
- *   3. Exposing openCalendlyPopup() for button clicks elsewhere
+ * Loads Calendly's CSS + JS (both required for the popup) and exposes:
+ *   - openCalendlyPopup()   — called by every "Book a Demo" button
+ *   - CalendlyInlineWidget  — the full inline embed used on /book
  *
- * The Calendly widget script is loaded only when:
- *   a) The /book page mounts (inline embed), OR
- *   b) A visitor first clicks a "Book a call" button (popup)
+ * Per Calendly's official docs, both assets must be present for the popup
+ * to work:
+ *   https://calendly.com/assets/external/widget.css
+ *   https://calendly.com/assets/external/widget.js
  *
- * postMessage events from Calendly are listened to globally (once) and
- * guarded to accept only messages from https://calendly.com.
+ * We inject them once at module load time (async/non-blocking) so they
+ * are ready before the first button click. The popup is then opened with
+ * Calendly.initPopupWidget({ url }). Calendly removes its own overlay on
+ * close, so no manual cleanup is needed.
  */
 
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../content/site'
 import { fireCalendlyLead, trackBookCallClick } from '../analytics/ga'
 
-const WIDGET_SCRIPT_SRC = 'https://assets.calendly.com/assets/external/widget.js'
-const WIDGET_SCRIPT_ID = '36p-calendly-script'
+const CALENDLY_CSS = 'https://calendly.com/assets/external/widget.css'
+const CALENDLY_JS = 'https://calendly.com/assets/external/widget.js'
 const CALENDLY_ORIGIN = 'https://calendly.com'
+const CSS_ID = '36p-calendly-css'
+const JS_ID = '36p-calendly-js'
 
-/** Returns true if the message came from Calendly */
+// ---------------------------------------------------------------------------
+// Asset loading — called once, safe to call multiple times
+// ---------------------------------------------------------------------------
+
+function injectCalendlyAssets() {
+  if (typeof document === 'undefined') return
+
+  if (!document.getElementById(CSS_ID)) {
+    const link = document.createElement('link')
+    link.id = CSS_ID
+    link.rel = 'stylesheet'
+    link.href = CALENDLY_CSS
+    document.head.appendChild(link)
+  }
+
+  if (!document.getElementById(JS_ID)) {
+    const script = document.createElement('script')
+    script.id = JS_ID
+    script.src = CALENDLY_JS
+    script.async = true
+    document.head.appendChild(script)
+  }
+}
+
+// Inject as soon as this module is imported (non-blocking)
+injectCalendlyAssets()
+
+// ---------------------------------------------------------------------------
+// postMessage listener — attached once
+// ---------------------------------------------------------------------------
+
+/** Returns true only for genuine Calendly postMessage events */
 function isCalendlyEvent(e: MessageEvent): boolean {
   return (
     e.origin === CALENDLY_ORIGIN &&
@@ -33,26 +68,10 @@ function isCalendlyEvent(e: MessageEvent): boolean {
   )
 }
 
-/** Load the Calendly widget script once. Calls onReady when done. */
-export function loadCalendlyScript(onReady?: () => void) {
-  if (document.getElementById(WIDGET_SCRIPT_ID)) {
-    onReady?.()
-    return
-  }
-  const script = document.createElement('script')
-  script.id = WIDGET_SCRIPT_ID
-  script.src = WIDGET_SCRIPT_SRC
-  script.async = true
-  if (onReady) script.addEventListener('load', onReady, { once: true })
-  document.head.appendChild(script)
-}
-
-/** Attach the global postMessage listener exactly once per page lifecycle. */
 let messageListenerAttached = false
-export function attachCalendlyListener() {
-  if (messageListenerAttached) return
+function attachCalendlyListener() {
+  if (messageListenerAttached || typeof window === 'undefined') return
   messageListenerAttached = true
-
   window.addEventListener('message', (e: MessageEvent) => {
     if (!isCalendlyEvent(e)) return
     const data = e.data as { event: string }
@@ -62,11 +81,12 @@ export function attachCalendlyListener() {
   })
 }
 
-/** Open Calendly as a popup. Loads script first if not already loaded. */
-export function openCalendlyPopup(location: string) {
-  trackBookCallClick(location)
+// ---------------------------------------------------------------------------
+// UTM helper
+// ---------------------------------------------------------------------------
 
-  // Build URL with any UTM params present on the current page
+function buildCalendlyUrl(base: string): string {
+  if (typeof window === 'undefined') return base
   const params = new URLSearchParams(window.location.search)
   const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
   const utmParams = new URLSearchParams()
@@ -74,39 +94,53 @@ export function openCalendlyPopup(location: string) {
     const value = params.get(key)
     if (value) utmParams.set(key, value)
   })
-  const url = site.config.calendlyUrl + (utmParams.toString() ? '?' + utmParams.toString() : '')
+  return base + (utmParams.toString() ? '?' + utmParams.toString() : '')
+}
 
-  function doOpen() {
-    attachCalendlyListener()
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const Calendly = (window as any).Calendly
-    if (typeof Calendly?.initPopupWidget === 'function') {
-      // Calendly injects a .calendly-overlay div on first open and hides
-      // (but never removes) it on close. Calling initPopupWidget again
-      // while that node exists is a no-op. Remove it first so every click
-      // opens a fresh popup.
-      document.querySelector('.calendly-overlay')?.remove()
-      Calendly.initPopupWidget({ url })
-    } else {
-      // Script loaded but Calendly not ready — open in new tab as fallback
-      window.open(url, '_blank', 'noopener,noreferrer')
-    }
-  }
+// ---------------------------------------------------------------------------
+// Popup — called by every "Book a Demo" button
+// ---------------------------------------------------------------------------
+
+export function openCalendlyPopup(location: string) {
+  trackBookCallClick(location)
+  attachCalendlyListener()
+
+  const url = buildCalendlyUrl(site.config.calendlyUrl)
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  if (typeof (window as any).Calendly !== 'undefined') {
-    doOpen()
+  const Calendly = (window as any).Calendly
+
+  if (typeof Calendly?.initPopupWidget === 'function') {
+    Calendly.initPopupWidget({ url })
   } else {
-    loadCalendlyScript(doOpen)
+    // Script not ready yet — wait for it then open
+    const script = document.getElementById(JS_ID) as HTMLScriptElement | null
+    if (script) {
+      script.addEventListener(
+        'load',
+        () => {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const C = (window as any).Calendly
+          if (typeof C?.initPopupWidget === 'function') {
+            C.initPopupWidget({ url })
+          } else {
+            window.open(url, '_blank', 'noopener,noreferrer')
+          }
+        },
+        { once: true },
+      )
+    } else {
+      // Assets not injected yet (e.g. SSR edge case) — open in new tab
+      window.open(url, '_blank', 'noopener,noreferrer')
+    }
   }
 }
 
 // ---------------------------------------------------------------------------
-// Inline embed component (used on /book)
+// Inline embed — used on /book
 // ---------------------------------------------------------------------------
 
 type CalendlyInlineWidgetProps = {
-  /** Override Calendly URL; defaults to site.config.calendlyUrl */
   url?: string
 }
 
@@ -117,22 +151,9 @@ export function CalendlyInlineWidget({ url }: CalendlyInlineWidgetProps) {
 
   const calendlyUrl = url ?? site.config.calendlyUrl
 
-  // Build URL with current page UTM params
-  function buildUrl() {
-    const params = new URLSearchParams(window.location.search)
-    const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
-    const utmParams = new URLSearchParams()
-    utmKeys.forEach((key) => {
-      const value = params.get(key)
-      if (value) utmParams.set(key, value)
-    })
-    return calendlyUrl + (utmParams.toString() ? '?' + utmParams.toString() : '')
-  }
-
   useEffect(() => {
     attachCalendlyListener()
 
-    // Show embed as loaded once Calendly fires its first view event
     function onMessage(e: MessageEvent) {
       if (!isCalendlyEvent(e)) return
       const data = e.data as { event: string }
@@ -145,21 +166,35 @@ export function CalendlyInlineWidget({ url }: CalendlyInlineWidgetProps) {
     }
     window.addEventListener('message', onMessage)
 
-    // Load script then initialise inline widget
-    loadCalendlyScript(() => {
+    function initInline() {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const Calendly = (window as any).Calendly
       if (typeof Calendly?.initInlineWidget === 'function' && containerRef.current) {
         Calendly.initInlineWidget({
-          url: buildUrl(),
+          url: buildCalendlyUrl(calendlyUrl),
           parentElement: containerRef.current,
         })
       } else {
         setError(true)
       }
-    })
+    }
 
-    // Failsafe: if no event fires within 8s, still remove loading state
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    if (typeof (window as any).Calendly !== 'undefined') {
+      initInline()
+    } else {
+      const script = document.getElementById(JS_ID) as HTMLScriptElement | null
+      if (script) {
+        script.addEventListener('load', initInline, { once: true })
+      } else {
+        // Assets not injected yet — inject now then wait
+        injectCalendlyAssets()
+        const newScript = document.getElementById(JS_ID) as HTMLScriptElement | null
+        newScript?.addEventListener('load', initInline, { once: true })
+      }
+    }
+
+    // Failsafe: remove loading state after 8 s regardless
     const timer = window.setTimeout(() => setLoaded(true), 8000)
 
     return () => {
@@ -173,12 +208,7 @@ export function CalendlyInlineWidget({ url }: CalendlyInlineWidgetProps) {
     return (
       <div className="calendly-error">
         <p>The calendar could not load.</p>
-        <a
-          className="key-button"
-          href={calendlyUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
+        <a className="key-button" href={calendlyUrl} target="_blank" rel="noreferrer">
           Open booking page ↗
         </a>
       </div>
@@ -192,7 +222,6 @@ export function CalendlyInlineWidget({ url }: CalendlyInlineWidgetProps) {
           <span className="calendly-loading-text">Loading calendar…</span>
         </div>
       )}
-      {/* Reserved container: 700px height prevents CLS while Calendly loads */}
       <div
         ref={containerRef}
         className={`calendly-inline-container${loaded ? ' is-loaded' : ''}`}
