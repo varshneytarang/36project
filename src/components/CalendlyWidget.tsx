@@ -81,6 +81,11 @@ export function openCalendlyPopup(location: string) {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const Calendly = (window as any).Calendly
     if (typeof Calendly?.initPopupWidget === 'function') {
+      // Calendly injects a .calendly-overlay div on first open and hides
+      // (but never removes) it on close. Calling initPopupWidget again
+      // while that node exists is a no-op. Remove it first so every click
+      // opens a fresh popup.
+      document.querySelector('.calendly-overlay')?.remove()
       Calendly.initPopupWidget({ url })
     } else {
       // Script loaded but Calendly not ready — open in new tab as fallback

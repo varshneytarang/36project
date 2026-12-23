@@ -19,7 +19,8 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  /* sticky header (76px) + announcement bar (38px) */
+  scroll-padding-top: 7.125rem;
 }
 
 body {
@@ -1455,7 +1456,8 @@ a:focus-visible {
   }
 
   html {
-    scroll-padding-top: 5rem;
+    /* sticky header (68px) + announcement bar (38px) */
+    scroll-padding-top: 6.625rem;
   }
 
   body {
@@ -1487,6 +1489,11 @@ a:focus-visible {
   .site-header {
     min-height: 64px;
     padding-inline: 1rem;
+  }
+
+  html {
+    /* sticky header (64px) + announcement bar (36px) */
+    scroll-padding-top: 6.25rem;
   }
 
   .wordmark {
