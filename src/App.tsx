@@ -31,6 +31,7 @@ import { trackPageView } from './analytics/ga'
 import { openCalendlyPopup } from './components/CalendlyWidget'
 import { leadSchema } from './lib/leadSchema'
 
+
 const Intro = lazy(() => import('./intro/Intro'))
 
 const keySoundStorageKey = '36project-key-sound'
