@@ -290,6 +290,15 @@ export const site = {
     secondaryCta: 'Chat on WhatsApp',
     signoff: '36 Project',
   },
+  social: [
+    { id: 'whatsapp',   label: 'WhatsApp',  href: 'https://wa.me/message/SUMAEHTWDCQZL1' },
+    { id: 'facebook',   label: 'Facebook',  href: 'https://www.facebook.com/profile.php?id=61597328473407' },
+    { id: 'instagram',  label: 'Instagram', href: 'https://www.instagram.com/36project_in/' },
+    { id: 'threads',    label: 'Threads',   href: 'https://www.threads.com/@36project_in' },
+    { id: 'reddit',     label: 'Reddit',    href: 'https://www.reddit.com/user/36project/' },
+    { id: 'linkedin',   label: 'LinkedIn',  href: 'https://www.linkedin.com/company/143091067/' },
+    { id: 'x',          label: 'X',         href: 'https://x.com/36project_in' },
+  ],
   footer: {
     description:
       'AI-first technology and automation built for growing businesses.',

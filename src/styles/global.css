@@ -2253,3 +2253,249 @@ a:focus-visible {
     height: 630px !important;
   }
 }
+
+/* ── Footer social icons ─────────────────────────────────────────────── */
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #c9c9c9;
+  transition: color 0.15s ease;
+}
+
+.footer-social a:hover {
+  color: var(--paper);
+}
+
+.footer-social svg {
+  display: block;
+  fill: currentColor;
+}
+
+@media (max-width: 600px) {
+  .footer-social {
+    gap: 1rem;
+  }
+}
+
+/* ── GlobePin ────────────────────────────────────────────────────────── */
+
+.globe-pin-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  cursor: pointer;
+  outline-offset: 6px;
+}
+
+/* ── Globe SVG ── */
+.globe-svg {
+  width: clamp(130px, 18vw, 180px);
+  height: clamp(130px, 18vw, 180px);
+  overflow: visible;
+  transition: transform 0.8s var(--ease-out);
+  filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.13));
+}
+
+/* Zoom: scale up toward Raipur (transform-origin matches pin cx/cy 120 81
+   as a fraction of the 200×200 viewBox → 60% 40.5%) */
+.globe-pin--zoom .globe-svg,
+.globe-pin--pin .globe-svg,
+.globe-pin--done .globe-svg {
+  transform: scale(1.55) translate(-10%, 4%);
+}
+
+.globe-pin-wrap:hover .globe-svg,
+.globe-pin-wrap:focus-visible .globe-svg {
+  filter: drop-shadow(0 6px 24px rgb(0 0 0 / 0.22));
+}
+
+/* Ocean fill */
+.globe-ocean {
+  fill: #d6e8f7;
+}
+
+/* Graticule lines */
+.globe-graticule {
+  fill: none;
+  stroke: #9bbfd8;
+  stroke-width: 0.6;
+  opacity: 0.7;
+}
+
+/* Spinning longitude group */
+.globe-longitudes {
+  transform-origin: 100px 100px;
+  animation: globe-spin 2s linear infinite;
+}
+
+.globe-longitudes--stop {
+  animation-play-state: paused;
+}
+
+@keyframes globe-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Globe outline rim */
+.globe-rim {
+  fill: none;
+  stroke: #7aaac8;
+  stroke-width: 1.2;
+}
+
+/* India landmass */
+.globe-india {
+  fill: #b8cfb0;
+  transition: fill 0.5s ease;
+}
+
+.globe-india--lit {
+  fill: #6a9e5a;
+}
+
+/* Neighbouring countries */
+.globe-neighbour {
+  fill: #c8c8b4;
+  transition: fill 0.5s ease;
+}
+
+.globe-neighbour--lit {
+  fill: #a8a890;
+}
+
+/* Far landmasses — Europe, Africa, SE Asia, Japan */
+.globe-far {
+  fill: #d8d8c8;
+  transition: fill 0.5s ease;
+}
+
+.globe-far--lit {
+  fill: #c0c0a8;
+}
+
+/* Zoom crosshair dot */
+.globe-target {
+  fill: #c0392b;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.globe-target--show {
+  opacity: 1;
+}
+
+/* ── Pin drop ── */
+.globe-pin-group {
+  transform-origin: 120px 81px;
+}
+
+/* Pin head + stem */
+.globe-pin-drop {
+  animation: pin-drop 0.45s var(--ease-out) both;
+}
+
+@keyframes pin-drop {
+  0%   { transform: translateY(-28px); opacity: 0; }
+  60%  { transform: translateY(4px);   opacity: 1; }
+  80%  { transform: translateY(-3px); }
+  100% { transform: translateY(0);     opacity: 1; }
+}
+
+.globe-pin-head {
+  fill: #c0392b;
+  stroke: #922b21;
+  stroke-width: 1;
+}
+
+.globe-pin-stem {
+  stroke: #922b21;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Ripple rings */
+.globe-ripple {
+  fill: none;
+  stroke: #c0392b;
+  stroke-width: 1;
+  transform-origin: 120px 81px;
+  opacity: 0;
+}
+
+.globe-ripple--1 { animation: ripple 1.4s 0.1s ease-out infinite; }
+.globe-ripple--2 { animation: ripple 1.4s 0.4s ease-out infinite; }
+.globe-ripple--3 { animation: ripple 1.4s 0.7s ease-out infinite; }
+
+@keyframes ripple {
+  0%   { transform: scale(0.4); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* ── Label ── */
+.globe-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.globe-label--show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.globe-label-city {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.globe-label-cta {
+  font-size: 0.72rem;
+  color: var(--graphite);
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.globe-pin-wrap:hover .globe-label-cta,
+.globe-pin-wrap:focus-visible .globe-label-cta {
+  color: var(--ink);
+}
+
+/* Reduced-motion: skip straight to final state, no animation */
+@media (prefers-reduced-motion: reduce) {
+  .globe-longitudes         { animation: none; }
+  .globe-pin-drop           { animation: none; }
+  .globe-ripple             { animation: none; opacity: 0; }
+  .globe-pin--done .globe-svg { transform: none; }
+}
+
+@media (max-width: 600px) {
+  .globe-svg {
+    width: 130px;
+    height: 130px;
+  }
+}

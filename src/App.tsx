@@ -28,6 +28,7 @@ import { DemoForm } from './components/DemoForm'
 import { Testimonials } from './components/Testimonials'
 import { ConsentBanner } from './analytics/ConsentBanner'
 import { trackPageView } from './analytics/ga'
+import { GlobePin } from './components/GlobePin'
 import { openCalendlyPopup } from './components/CalendlyWidget'
 import { leadSchema } from './lib/leadSchema'
 
@@ -779,9 +780,7 @@ function About() {
               </li>
             ))}
           </ul>
-          <span className="location-sheet-doodle" aria-hidden="true">
-            {'->'}
-          </span>
+          <GlobePin />
         </div>
       </div>
       <div className="industry-marquee" aria-hidden="true">
@@ -918,6 +917,21 @@ function Footer() {
             >
               {site.footer.contactLabel} <ArrowIcon />
             </a>
+            <nav className="footer-social" aria-label="36 Project on social media">
+              {site.social.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`36 Project on ${s.label}`}
+                >
+                  <svg aria-hidden="true" focusable="false" width="18" height="18">
+                    <use href={`/icons.svg#${s.id}-icon`} />
+                  </svg>
+                </a>
+              ))}
+            </nav>
             <a href="/privacy">Privacy Policy</a>
             <button
               type="button"

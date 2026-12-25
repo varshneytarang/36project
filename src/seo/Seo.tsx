@@ -36,6 +36,8 @@ export function Seo({ page }: { page: PageSeo }) {
   const isArticle = page.path.startsWith('/solutions/') || page.path.startsWith('/guides/')
   const isAbout = page.path === '/about'
 
+  const sameAs = site.social.map((s) => s.href)
+
   const jsonLd =
     page.path === '/'
       ? {
@@ -51,6 +53,7 @@ export function Seo({ page }: { page: PageSeo }) {
               email: site.config.email,
               telephone: site.config.phone,
               areaServed: [{ '@type': 'Country', name: 'India' }],
+              sameAs,
             },
             {
               '@type': 'WebSite',
@@ -69,6 +72,7 @@ export function Seo({ page }: { page: PageSeo }) {
               email: site.config.email,
               telephone: site.config.phone,
               areaServed: [{ '@type': 'Country', name: 'India' }],
+              sameAs,
               address: site.config.locations.map((loc) => ({
                 '@type': 'PostalAddress',
                 streetAddress: loc.streetAddress,
@@ -136,6 +140,7 @@ export function Seo({ page }: { page: PageSeo }) {
                     url: site.url,
                     email: site.config.email,
                     telephone: site.config.phone,
+                    sameAs,
                   },
                 },
                 {
@@ -148,6 +153,7 @@ export function Seo({ page }: { page: PageSeo }) {
                   email: site.config.email,
                   telephone: site.config.phone,
                   areaServed: [{ '@type': 'Country', name: 'India' }],
+                  sameAs,
                   address: site.config.locations.map((loc) => ({
                     '@type': 'PostalAddress',
                     streetAddress: loc.streetAddress,
