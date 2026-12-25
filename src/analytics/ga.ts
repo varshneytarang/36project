@@ -14,19 +14,28 @@ let analyticsLoaded = false
 const pendingPageViews = new Set<string>()
 let pendingLead = false
 
-function gtag(...args: unknown[]) {
+// GA4 requires each dataLayer entry to be the raw `arguments` object.
+// Spreading into an array breaks the dataLayer processor, so we use a
+// wrapper that calls a real IArguments-producing function.
+function gtag(..._args: unknown[]) {
+  // eslint-disable-next-line prefer-rest-params
+  ;(window.dataLayer ||= []).push(arguments)
+}
+
+// Expose the same function on window so the real gtag.js script can
+// pick it up (gtag.js checks for window.dataLayer, not window.gtag).
+function ensureDataLayer() {
   window.dataLayer ||= []
-  window.dataLayer.push(args)
-  window.gtag ||= (...values: unknown[]) => {
-    window.dataLayer?.push(values)
+  // Only set window.gtag if the real gtag.js hasn't loaded yet.
+  if (!window.gtag) {
+    window.gtag = gtag as unknown as (...args: unknown[]) => void
   }
 }
 
 export function setConsentDefault(regulated: boolean) {
   consentResolved = true
   analyticsGranted = !regulated
-  window.dataLayer = window.dataLayer || []
-  window.gtag = window.gtag || ((...args: unknown[]) => window.dataLayer?.push(args))
+  ensureDataLayer()
   gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
