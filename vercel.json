@@ -33,7 +33,7 @@
         { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
         {
           "key": "Content-Security-Policy",
-          "value": "upgrade-insecure-requests; frame-src https://calendly.com; style-src 'self' 'unsafe-inline' https://calendly.com https://assets.calendly.com https://fonts.googleapis.com; font-src 'self' https://gstatic.com; script-src 'self' 'unsafe-inline' https://calendly.com https://assets.calendly.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com"
+          "value": "upgrade-insecure-requests; frame-src https://calendly.com; style-src 'self' 'unsafe-inline' https://calendly.com https://assets.calendly.com https://fonts.googleapis.com; font-src 'self' https://gstatic.com; script-src 'self' 'unsafe-inline' https://calendly.com https://assets.calendly.com https://www.googletagmanager.com; connect-src 'self' https://www.google-analytics.com https://google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://assets.calendly.com https://cdn.jsdelivr.net; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com"
         },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },

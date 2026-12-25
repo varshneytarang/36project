@@ -78,18 +78,11 @@ export function loadAnalytics() {
 }
 
 export function trackPageView(path: string) {
-  if (!consentResolved) {
+  if (!consentResolved || !analyticsGranted) {
     pendingPageViews.add(path)
     return
   }
-  if (!analyticsGranted) {
-    pendingPageViews.add(path)
-    return
-  }
-  if (!analyticsLoaded) {
-    pendingPageViews.add(path)
-    loadAnalytics()
-  }
+  if (!analyticsLoaded) loadAnalytics()
   if (analyticsLoaded) sendPageView(path)
 }
 

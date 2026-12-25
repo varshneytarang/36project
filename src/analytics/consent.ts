@@ -5,7 +5,7 @@ export type StoredConsent = {
   timestamp: number
 }
 
-export const CONSENT_KEY = '36p-consent'
+export const CONSENT_KEY = '36p-consent-v2'
 export const CONSENT_MAX_AGE = 365 * 24 * 60 * 60 * 1000
 
 export function getStoredConsent(): StoredConsent | null {
